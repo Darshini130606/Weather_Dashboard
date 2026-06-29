@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherSphere | Premium Weather Dashboard</title>
+
+    <meta name="description"
+          content="Modern Real-Time Weather Dashboard">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+     Animated Background
+=========================== -->
+
+<div class="background">
+
+    <div class="gradient"></div>
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+
+</div>
+
+<!-- ==========================
+     Main Container
+=========================== -->
+
+<div class="container">
+
+<!-- ==========================
+     Header
+=========================== -->
+
+<header>
+
+    <div class="logo">
+
+        <i class="fa-solid fa-cloud-sun"></i>
+
+        <h1>WeatherSphere</h1>
+
+    </div>
+
+    <div class="header-right">
+
+        <button id="themeBtn">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+<!-- ==========================
+     Search Area
+=========================== -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="cityInput"
+            placeholder="Search any city...">
+
+    </div>
+
+    <button id="searchBtn">
+
+        Search
+
+    </button>
+
+    <button id="locationBtn">
+
+        <i class="fa-solid fa-location-crosshairs"></i>
+
+    </button>
+
+</section>
+
+<!-- ==========================
+     Loading
+=========================== -->
+
+<div id="loader"
+     class="loader hidden">
+
+    <div class="spinner"></div>
+
+    <p>
+
+        Fetching Live Weather...
+
+    </p>
+
+</div>
+
+<!-- ==========================
+     Error Box
+=========================== -->
+
+<div id="errorBox"
+     class="error hidden">
+
+    <i class="fa-solid fa-circle-exclamation"></i>
+
+    <span id="errorText">
+
+    </span>
+
+</div>
+
+<!-- ==========================
+     Main Weather Section
+=========================== -->
+
+<section id="weatherCard"
+         class="weather-card hidden">
+
+    <!-- LEFT -->
+
+    <div class="left-card">
+
+        <h2 id="cityName">
+
+            Chennai
+
+        </h2>
+
+        <p id="country">
+
+            India
+
+        </p>
+
+        <img
+            id="weatherIcon"
+            src=""
+            alt="Weather">
+
+        <h1 id="temperature">
+
+            31°C
+
+        </h1>
+
+        <h3 id="weatherDescription">
+
+            Clear Sky
+
+        </h3>
+
+        <p id="currentDate">
+
+            Monday
+
+        </p>
+
+        <p id="currentTime">
+
+            10:45 AM
+
+        </p>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right-card">
+
+        <div class="info">
+
+            <i class="fa-solid fa-temperature-three-quarters"></i>
+
+            <span>Feels Like</span>
+
+            <strong id="feelsLike">
+
+                33°C
+
+            </strong>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fa-solid fa-droplet"></i>
+
+            <span>Humidity</span>
+
+            <strong id="humidity">
+
+                72%
+
+            </strong>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fa-solid fa-wind"></i>
+
+            <span>Wind</span>
+
+            <strong id="windSpeed">
+
+                15 km/h
+
+            </strong>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fa-solid fa-gauge-high"></i>
+
+            <span>Pressure</span>
+
+            <strong id="pressure">
+
+                1012 hPa
+
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ==========================================
+        Today's Highlights
+=========================================== -->
+
+<section class="highlights-section">
+
+    <h2 class="section-title">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        Today's Highlights
+
+    </h2>
+
+    <div class="highlight-grid">
+
+        <!-- Visibility -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <h3>Visibility</h3>
+
+            <h1 id="visibility">
+
+                10 km
+
+            </h1>
+
+        </div>
+
+        <!-- Sunrise -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-sun"></i>
+            </div>
+
+            <h3>Sunrise</h3>
+
+            <h1 id="sunrise">
+
+                06:04 AM
+
+            </h1>
+
+        </div>
+
+        <!-- Sunset -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-cloud-sun"></i>
+            </div>
+
+            <h3>Sunset</h3>
+
+            <h1 id="sunset">
+
+                06:42 PM
+
+            </h1>
+
+        </div>
+
+        <!-- Pressure -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-gauge-high"></i>
+            </div>
+
+            <h3>Pressure</h3>
+
+            <h1 id="pressureCard">
+
+                1012 hPa
+
+            </h1>
+
+        </div>
+
+        <!-- Humidity -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+
+            <h3>Humidity</h3>
+
+            <h1 id="humidityCard">
+
+                75%
+
+            </h1>
+
+        </div>
+
+        <!-- Wind -->
+
+        <div class="highlight-card">
+
+            <div class="card-icon">
+                <i class="fa-solid fa-wind"></i>
+            </div>
+
+            <h3>Wind Speed</h3>
+
+            <h1 id="windCard">
+
+                12 km/h
+
+            </h1>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        Hourly Forecast
+=========================================== -->
+
+<section class="hourly-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            <i class="fa-solid fa-clock"></i>
+
+            Hourly Forecast
+
+        </h2>
+
+    </div>
+
+    <div id="hourlyForecast"
+         class="hourly-container">
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        5-Day Forecast
+=========================================== -->
+
+<section class="forecast-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+            5-Day Forecast
+
+        </h2>
+
+    </div>
+
+    <div id="forecastCards"
+         class="forecast-grid">
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        Air Quality & UV
+=========================================== -->
+
+<section class="extra-section">
+
+    <div class="extra-card">
+
+        <h3>
+
+            <i class="fa-solid fa-leaf"></i>
+
+            Air Quality
+
+        </h3>
+
+        <div class="extra-value"
+             id="airQuality">
+
+            Good
+
+        </div>
+
+    </div>
+
+    <div class="extra-card">
+
+        <h3>
+
+            <i class="fa-solid fa-sun"></i>
+
+            UV Index
+
+        </h3>
+
+        <div class="extra-value"
+             id="uvIndex">
+
+            5
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        Favorite Cities
+=========================================== -->
+
+<section class="favorites-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            <i class="fa-solid fa-star"></i>
+
+            Favorite Cities
+
+        </h2>
+
+    </div>
+
+    <div id="favoriteCities"
+         class="favorites-container">
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        Recent Searches
+=========================================== -->
+
+<section class="recent-section">
+
+    <div class="section-header">
+
+        <h2>
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Recent Searches
+
+        </h2>
+
+    </div>
+
+    <div id="recentSearches"
+         class="recent-container">
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+        Footer
+=========================================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div class="footer-logo">
+
+            <i class="fa-solid fa-cloud-sun-rain"></i>
+
+            <span>WeatherSphere</span>
+
+        </div>
+
+        <p>
+
+            Premium Weather Dashboard
+
+        </p>
+
+        <small>
+
+            Powered by OpenWeatherMap API
+
+        </small>
+
+    </div>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
